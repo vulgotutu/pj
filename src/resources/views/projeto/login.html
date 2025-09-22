@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conecta-Fácil - Login</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    body,h1,h2,h3,h4,h5,h6 { font-family: "Montserrat", sans-serif }
+    .w3-sidebar { width: 120px; background: #202020; }
+    #main { margin-left: 120px; }
+    @media only screen and (max-width:768px){ #main { margin-left:0;padding:10px; } }
+    .social-btn {
+      margin: 8px 0;
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    .google { background: #db4437; color: white; }
+    .facebook { background: #3b5998; color: white; }
+    .twitter { background: #1da1f2; color: white; }
+  </style>
+</head>
+<body class="w3-black">
+
+  <!-- Sidebar -->
+  <nav class="w3-sidebar w3-bar-block w3-small w3-center">
+    <img src="/img/logo.png" style="width:100%">
+    <a href="index.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black"><i class="fa fa-home w3-xxlarge"></i><p>INÍCIO</p></a>
+    <a href="sobre.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black"><i class="fa fa-user w3-xxlarge"></i><p>SOBRE</p></a>
+    <a href="login.html" class="w3-bar-item w3-button w3-padding-large w3-black"><i class="fa fa-sign-in w3-xxlarge"></i><p>LOGIN</p></a>
+    <a href="contato.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black"><i class="fa fa-envelope w3-xxlarge"></i><p>CONTATO</p></a>
+  </nav>
+
+  <!-- Conteúdo -->
+  <div class="w3-padding-large" id="main">
+    <header class="w3-container w3-center w3-padding-64">
+      <h1 class="w3-jumbo">Área de Login</h1>
+      <p class="w3-text-grey">Crie sua conta ou faça login para acessar conteúdos exclusivos.</p>
+    </header>
+
+    <section class="w3-content w3-padding-64 w3-text-grey" style="max-width:600px">
+      <!-- Cadastro -->
+      <form class="w3-container w3-card-4 w3-light-grey w3-text-black w3-margin">
+        <h2 class="w3-center">Cadastro</h2>
+        <p><input class="w3-input w3-border" name="nome" type="text" placeholder="Nome completo" required></p>
+        <p><input class="w3-input w3-border" name="email" type="email" placeholder="E-mail" required></p>
+        <p><input class="w3-input w3-border" name="senha" type="password" placeholder="Senha" required></p>
+        <p>
+          <label>Gênero:</label>
+          <select class="w3-select w3-border" name="genero" required>
+            <option value="" disabled selected>Escolha</option>
+            <option value="masculino">Masculino</option>
+            <option value="feminino">Feminino</option>
+            <option value="outro">Outro</option>
+            <option value="nao_comentar">Prefiro não comentar</option>
+          </select>
+        </p>
+        <p><button class="w3-button w3-black w3-block">Cadastrar</button></p>
+      </form>
+.
+
+      <!-- Login -->
+      <form class="w3-container w3-card-4 w3-light-grey w3-text-black w3-margin">
+        <h2 class="w3-center">Login</h2>
+        <p><input class="w3-input w3-border" name="email" type="email" placeholder="E-mail" required></p>
+        <p><input class="w3-input w3-border" name="senha" type="password" placeholder="Senha" required></p>
+        <p><button class="w3-button w3-black w3-block">Entrar</button></p>
+      </form>
+
+      <!-- Social Login -->
+      <div class="w3-container w3-center w3-margin-top">
+        <p class="w3-text-grey">Ou continue com:</p>
+        <button class="social-btn google"><i class="fa fa-google w3-margin-right"></i> Google</button>
+        <button class="social-btn facebook"><i class="fa fa-facebook w3-margin-right"></i> Facebook</button>
+        <button class="social-btn twitter"><i class="fa fa-twitter w3-margin-right"></i> Twitter</button>
+      </div>
+    </section>
+
+    <footer class="w3-center w3-padding-32 w3-text-grey w3-xlarge">
+      <i class="fa fa-facebook-official w3-hover-opacity"></i>
+      <i class="fa fa-instagram w3-hover-opacity"></i>
+      <i class="fa fa-twitter w3-hover-opacity"></i>
+      <i class="fa fa-linkedin w3-hover-opacity"></i>
+    </footer>
+  </div>
+</body>
+</html>

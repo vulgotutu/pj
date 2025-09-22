@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acessibilidade - Conecta-Fácil</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    body,h1,h2,h3,h4,h5,h6 { font-family:"Montserrat",sans-serif; transition: all 0.3s; }
+    .w3-sidebar{ width:120px; background:#202020 }
+    #main{ margin-left:120px }
+    @media(max-width:768px){ #main{ margin-left:0; padding:10px } }
+    .card { background:#1c1c1c; padding:20px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.3); margin:10px; text-align:center }
+    .btn { background:#333; color:white; padding:10px 20px; margin:5px; border:none; border-radius:5px; cursor:pointer; }
+    .btn:hover { background:#555; }
+  </style>
+</head>
+<body class="w3-black">
+
+  <!-- VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper></div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+  <!-- Sidebar -->
+  <nav class="w3-sidebar w3-bar-block w3-small w3-center">
+    <img src="/img/logo.png" style="width:100%">
+    <a href="index.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black"><i class="fa fa-home w3-xxlarge"></i><p>INÍCIO</p></a>
+    <a href="aprenda.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black"><i class="fa fa-laptop w3-xxlarge"></i><p>APRENDA</p></a>
+    <a href="comunidade.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black"><i class="fa fa-users w3-xxlarge"></i><p>COMUNIDADE</p></a>
+    <a href="acessibilidade.html" class="w3-bar-item w3-button w3-padding-large w3-black"><i class="fa fa-universal-access w3-xxlarge"></i><p>ACESSIBILIDADE</p></a>
+  </nav>
+
+  <!-- Conteúdo -->
+  <div class="w3-padding-large" id="main">
+    <header class="w3-container w3-center w3-padding-64">
+      <h1 class="w3-jumbo">Acessibilidade</h1>
+      <p class="w3-text-grey">Recursos especiais para que todos possam acessar os conteúdos com facilidade.</p>
+    </header>
+
+    <section class="w3-content w3-padding-64" style="max-width:800px; text-align:center;">
+      <h2 class="w3-text-light-grey">Ative os recursos</h2>
+      <button class="btn" onclick="document.body.classList.toggle('high-contrast')">🔲 Contraste Alto</button>
+      <button class="btn" onclick="document.body.style.fontSize = (document.body.style.fontSize === '20px' ? '16px' : '20px')">🔠 Aumentar Fonte</button>
+      <p class="w3-text-grey">Você também pode usar o botão do VLibras no canto da tela para tradução em Libras.</p>
+
+      <div class="card">
+        <h3>VLibras</h3>
+        <p>Plugin oficial para traduzir o conteúdo da página para Libras.</p>
+      </div>
+      <div class="card">
+        <h3>Leitores de Tela</h3>
+        <p>Compatível com softwares que leem o conteúdo em voz alta.</p>
+      </div>
+      <div class="card">
+        <h3>Ajustes Visuais</h3>
+        <p>Alteração de contraste e tamanho de fonte para melhor leitura.</p>
+      </div>
+    </section>
+
+    <footer class="w3-center w3-padding-32 w3-text-grey w3-xlarge">
+      <i class="fa fa-facebook-official w3-hover-opacity"></i>
+      <i class="fa fa-instagram w3-hover-opacity"></i>
+      <i class="fa fa-twitter w3-hover-opacity"></i>
+      <i class="fa fa-linkedin w3-hover-opacity"></i>
+    </footer>
+  </div>
+
+  <script>
+    // Contraste alto alternativo
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .high-contrast { background:#fff !important; color:#000 !important; }
+      .high-contrast .card { background:#000 !important; color:#fff !important; }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

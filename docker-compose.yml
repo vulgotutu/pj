@@ -1,0 +1,30 @@
+# Configurações para o Docker
+# Monta os serviços (containers)
+
+services:
+  web:
+    image: php:8.2-apache
+    build: ./web # onde está o Dockerfile desse container
+    working_dir: /var/www/html
+    ports:
+      - 7600:80
+    volumes:
+      - ./src:/var/www/html
+
+  db:
+    image: mysql:5 # imagem do docker hub escolhida
+    platform: linux/x86_64 # SO escolhido para o banco
+    restart: unless-stopped # serviço sempre reiniciado
+    container_name: geek_db # nome do serviço
+    environment:
+        MYSQL_DATABASE: semana_geek
+        MYSQL_ROOT_PASSWORD: root
+        MYSQL_PASSWORD: 1234
+        MYSQL_USER: t99
+    volumes: # pastas espelhadas no container
+        - mysql:/var/lib/mysql
+    ports: # portas de acesso
+        - "7500:3306"
+
+volumes:
+  mysql:
