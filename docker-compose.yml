@@ -15,16 +15,29 @@ services:
     image: mysql:5 # imagem do docker hub escolhida
     platform: linux/x86_64 # SO escolhido para o banco
     restart: unless-stopped # serviço sempre reiniciado
-    container_name: geek_db # nome do serviço
+    container_name: db # nome do serviço
     environment:
-        MYSQL_DATABASE: semana_geek
+        MYSQL_DATABASE: pj
         MYSQL_ROOT_PASSWORD: root
-        MYSQL_PASSWORD: 1234
+        MYSQL_PASSWORD: 1234 
         MYSQL_USER: t99
     volumes: # pastas espelhadas no container
         - mysql:/var/lib/mysql
     ports: # portas de acesso
         - "7500:3306"
+
+
+  phpmyadmin:
+      image: phpmyadmin
+      restart: always
+      ports:
+        - ${PHPMYADMIN_PORT_DB:-7070}:80
+      environment:
+        - PMA_ARBITRARY=1
+        - PMA_HOST=${DB_HOST:-db}
+        - PMA_USER=${DB_USERNAME:-root}
+        - PMA_PASSWORD=${DB_PASSWORD:-root}
+        - UPLOAD_LIMIT= 51200000
 
 volumes:
   mysql:
