@@ -88,7 +88,8 @@ class ProjetoController extends Controller
      */
     public function show(projeto $projeto)
     {
-        //
+
+        projetos::where('sobre');
     }
 
     /**

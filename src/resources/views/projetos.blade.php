@@ -1,276 +1,258 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login / Cadastro - Conecta Fácil</title>
- 
-  <style>
-    body {
-      background: #000;
-      color: #FFD700;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 20px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Conecta-Fácil - Sobre</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* Estilos base */
+        body { font-family: "Montserrat", sans-serif; margin:0; background:#000; color:#fff; }
+        
+        /* Menu e Sidebar */
+        .menu-btn {
+            position: fixed; top: 10px; left: 15px; font-size: 28px;
+            background: #111; color: #FFD700; padding: 8px 12px;
+            border-radius: 6px; cursor: pointer; z-index: 1001;
+            transition: transform 0.3s ease;
+        }
+        .menu-btn.active { transform: rotate(90deg); }
+        .sidebar {
+            height: 100%; width: 0; position: fixed; top: 0; left: 0;
+            background-color: #111; overflow-x: hidden; transition: 0.4s;
+            padding-top: 60px; z-index: 1000;
+        }
+        .sidebar a {
+            padding: 15px 25px; text-decoration: none; font-size: 20px;
+            color: #f1f1f1; display: block; transition: 0.3s; text-align: left;
+        }
+        .sidebar a:hover { background:#333; color:#FFD700; }
+        .sidebar i { font-size:26px; margin-right:10px; }
+        .sidebar.open { width: 250px; }
 
-    h1 {
-      font-size: 2em;
-      margin-bottom: 20px;
-    }
+        /* Conteúdo Principal */
+        #main { max-width:1000px; margin:0 auto; padding:20px; text-align:center; }
+        h1.page-title { color:#FFD700; font-weight:800; margin:30px 0; font-size:clamp(34px,6vw,72px); letter-spacing:2px; }
+        h2, h3 { color:#FFD700; margin:20px 0 10px; }
+        .w3-text-grey { color:#dcdcdc; }
+        iframe { border-radius:8px; margin-bottom:20px; }
 
-    .card {
-      background: #111;
-      padding: 20px;
-      border-radius: 10px;
-      max-width: 400px;
-      margin: auto;
-      box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
-    }
+        /* Estatísticas */
+        .stats { display:flex; flex-wrap:wrap; justify-content:space-around; margin-top:20px; }
+        .stat { flex:1 1 120px; margin:10px; background:#111; padding:20px; border-radius:10px; }
+        .stat span { font-size:28px; font-weight:700; display:block; margin-bottom:8px; }
 
-    input, button {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: none;
-      border-radius: 6px;
-      font-size: 1em;
-    }
+        /* Media Queries */
+        @media(max-width:768px){
+            .stats { flex-direction:column; align-items:center; }
+            iframe { height:200px; }
+        }
 
-    input {
-      background: #222;
-      color: #FFD700;
-    }
+        /* Caixa de edição (ADMIN) */
+        .edit-box {
+            display: none; /* ESCONDE POR PADRÃO */
+            background:#111; margin:30px auto; padding:20px;
+            border-radius:10px; max-width:700px; text-align:left;
+        }
+        .edit-box input, .edit-box textarea, .edit-box button {
+            width:100%; padding:10px; margin:8px 0;
+            border:none; border-radius:6px; font-size:15px;
+        }
+        .edit-box input, .edit-box textarea { background:#222; color:#FFD700; }
+        .edit-box button { background:#FFD700; color:#000; font-weight:bold; cursor:pointer; }
+        .edit-box button:hover { background:#e6c200; }
+        .edit-actions { display:flex; gap:10px; }
+        .edit-actions button { flex:1; }
 
-    button {
-      background: #FFD700;
-      color: #000;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #e6c200;
-    }
-
-    .tab {
-      display: inline-block;
-      padding: 10px 20px;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      font-size: 1em;
-    }
-
-    .tab-active {
-      border-bottom: 2px solid #FFD700;
-      font-weight: bold;
-    }
-
-    #loginMsg, #cadMsg {
-      margin-top: 10px;
-      font-size: 0.9em;
-      color: #FFD700;
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 10px;
-      }
-
-      .card {
-        padding: 15px;
-      }
-
-      input, button {
-        font-size: 0.95em;
-      }
-
-      .tab {
-        font-size: 0.9em;
-        padding: 8px 12px;
-      }
-    }
-  </style>
+        /* Botão para ativar o Modo Admin */
+        #adminToggleBtn {
+            position: fixed; bottom: 15px; right: 15px;
+            background: #FFD700; color: #000; padding: 10px 15px;
+            border: none; border-radius: 5px; cursor: pointer;
+            font-weight: bold; z-index: 100;
+        }
+    </style>
 </head>
 <body>
 
-<h1>🔑 Conecta Fácil</h1>
+    <span class="menu-btn" id="menuBtn">&#9776;</span>
 
-<div>
-  <span class="tab tab-active" id="tabLogin" onclick="mostrarLogin()">Login</span>
-  <span class="tab" id="tabCadastro" onclick="mostrarCadastro()">Cadastro</span>
-</div>
+    <nav class="sidebar" id="mySidebar">
+        <a href="javascript:void(0)" onclick="toggleMenu()">✖ Fechar</a>
+        <a href="{{route('index')}}"><i class="fa fa-home"></i> Início</a>
+        <a href="{{route('sobre')}}"><i class="fa fa-user"></i> Sobre</a>
+        <a href="{{route('contato')}}"><i class="fa fa-envelope"></i> Contato</a>
+        <a href="{{route('ajuda')}}"><i class="fa fa-question-circle"></i> Ajuda</a>
+    </nav>
 
-<div class="card">
+    <div id="main">
+        <h1 class="page-title">Quem Somos</h1>
+        <p id="sobreTexto" class="w3-text-grey">Nossa missão é promover inclusão digital com acessibilidade e sustentabilidade.</p>
 
+        <h2>Nossos Projetos</h2>
+        <p id="projetosTexto" class="w3-text-grey">Desenvolvemos iniciativas em comunidades de baixa renda, levando acesso à internet, capacitação digital, e incentivo ao empreendedorismo local.</p>
+        <p class="w3-text-grey">Abaixo podem ver um pequeno vídeo de demonstração:</p>
 
-  <form action="" method="POSt">
-      <input label type="text" name="titulo" id="titulo">
-       <textarea name="descricao" id="descricao"></textarea>
-       <input label type="text" name="video1" name="video2">
-     
-       <input label type="text" name="numeros" id="numeros"> 
-       <input label type="text" name="parceiros" id="parceiros"> 
-       <input label type="text" name="projetos_realizados" id="projeto_realizados">
-       <input label type="text" name="clientes_satisfeitos" id="clientes_satisfeitos">
-       <input label type="text" name="projetos_realizados" id="projeto_realizados">
-       <input label type="text" name="reunioes" id="reunioes">
+        <div class="w3-row-padding">
+            <div class="w3-col s12 m6">
+                <iframe id="video1" width="100%" height="250" src="https://www.youtube.com/embed/hh_2Fkk5zS0" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="w3-col s12 m6">
+                <iframe id="video2" width="100%" height="250" src="https://www.youtube.com/embed/52kX9waEaJw" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
 
-       
+        <h3>Números</h3>
+        <div class="stats">
+            <div class="stat"><span id="parceiros">22+</span>Parceiros</div>
+            <div class="stat"><span id="projetos">35+</span>Projetos Realizados</div>
+            <div class="stat"><span id="clientes">89+</span>Clientes Satisfeitos</div>
+            <div class="stat"><span id="reunioes">58+</span>Reuniões</div>
+        </div>
+    </div>
 
-  </form>
+    <div class="edit-box" id="editBox">
+        <h2>Cadastrar Conteúdo</h2>
+        <textarea id="editSobre" placeholder="Editar texto Quem Somos"></textarea>
+        <textarea id="editProjetosTexto" placeholder="Editar texto Projetos"></textarea>
+        <input type="text" id="editVideo1" placeholder="Link do Vídeo 1 (URL Completa do YouTube)">
+        <input type="text" id="editVideo2" placeholder="Link do Vídeo 2 (URL Completa do YouTube)">
+        <input type="text" id="editParceiros" placeholder="Qtd. Parceiros (ex: 22+)">
+        <input type="text" id="editProjetos" placeholder="Qtd. Projetos (ex: 35+)">
+        <input type="text" id="editClientes" placeholder="Qtd. Clientes (ex: 89+)">
+        <input type="text" id="editReunioes" placeholder="Qtd. Reuniões (ex: 58+)">
+        
+        <div class="edit-actions">
+            <button onclick="atualizarSobre()">Salvar Alterações</button>
+            <button onclick="desfazerAlteracoes()">Desfazer Alterações</button>
+        </div>
+    </div>
 
-  <div id="loginForm">
-    <input type="email" id="loginEmail" placeholder="Digite seu e-mail">
-    <input type="password" id="loginSenha" placeholder="Digite sua senha">
-    <button onclick="fazerLogin()">Entrar</button>
-    <p id="loginMsg"></p>
-  </div>
+    <button id="adminToggleBtn">Modo Admin</button>
 
-  <div id="cadastroForm" style="display:none;">
-    <input type="text" id="cadNome" placeholder="Digite seu nome">
-    <input type="email" id="cadEmail" placeholder="Digite seu e-mail">
-    <input type="password" id="cadSenha" placeholder="Digite sua senha">
-    <button onclick="cadastrarUsuario()">Cadastrar</button>
-    <p id="cadMsg"></p>
-  </div>
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper></div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
 
-</div>
+    <script>
+        const ADMIN_PASSWORD = "suasenhaaqui"; // <-- **Troque esta senha!**
+        let estadoOriginal = {};
+        
+        // --- Funções de Edição de Conteúdo ---
 
-<script>
-function mostrarLogin() {
-  document.getElementById("loginForm").style.display = "block";
-  document.getElementById("cadastroForm").style.display = "none";
-  document.getElementById("tabLogin").classList.add("tab-active");
-  document.getElementById("tabCadastro").classList.remove("tab-active");
-}
+        function salvarEstadoOriginal(){
+            if(Object.keys(estadoOriginal).length > 0) return; 
 
-function mostrarCadastro() {
-  document.getElementById("loginForm").style.display = "none";
-  document.getElementById("cadastroForm").style.display = "block";
-  document.getElementById("tabLogin").classList.remove("tab-active");
-  document.getElementById("tabCadastro").classList.add("tab-active");
-}
+            estadoOriginal = {
+                sobre: document.getElementById("sobreTexto").innerText,
+                projetosTexto: document.getElementById("projetosTexto").innerText,
+                video1: document.getElementById("video1").src,
+                video2: document.getElementById("video2").src,
+                parceiros: document.getElementById("parceiros").innerText,
+                projetos: document.getElementById("projetos").innerText,
+                clientes: document.getElementById("clientes").innerText,
+                reunioes: document.getElementById("reunioes").innerText,
+            };
+            alert("Estado original salvo. Use 'Desfazer Alterações' para reverter.");
+        }
 
-function showMsg(elementId, text, type = 'info') {
-  const el = document.getElementById(elementId);
-  el.innerText = text;
-  if (type === 'error') el.style.color = '#ff6b6b';
-  else if (type === 'success') el.style.color = '#7CFC00';
-  else el.style.color = '#FFD700';
-}
+        function atualizarSobre(){
+            if(Object.keys(estadoOriginal).length === 0){
+                salvarEstadoOriginal(); 
+            }
 
-async function cadastrarUsuario() {
-  const nome = document.getElementById("cadNome").value.trim();
-  const email = document.getElementById("cadEmail").value.trim();
-  const senha = document.getElementById("cadSenha").value;
+            const sobre = document.getElementById("editSobre").value;
+            const projetosTexto = document.getElementById("editProjetosTexto").value;
+            const v1 = document.getElementById("editVideo1").value;
+            const v2 = document.getElementById("editVideo2").value;
+            const parceiros = document.getElementById("editParceiros").value;
+            const projetos = document.getElementById("editProjetos").value;
+            const clientes = document.getElementById("editClientes").value;
+            const reunioes = document.getElementById("editReunioes").value;
+            
+            if(sobre) document.getElementById("sobreTexto").innerText = sobre;
+            if(projetosTexto) document.getElementById("projetosTexto").innerText = projetosTexto;
+            if(v1) document.getElementById("video1").src = formatYouTubeUrl(v1);
+            if(v2) document.getElementById("video2").src = formatYouTubeUrl(v2);
+            if(parceiros) document.getElementById("parceiros").innerText = parceiros;
+            if(projetos) document.getElementById("projetos").innerText = projetos;
+            if(clientes) document.getElementById("clientes").innerText = clientes;
+            if(reunioes) document.getElementById("reunioes").innerText = reunioes;
+            
+            // Limpa os campos após salvar
+            document.querySelectorAll('.edit-box input, .edit-box textarea').forEach(el => el.value = '');
+            
+            alert("Conteúdo atualizado com sucesso!");
+        }
 
-  if (!nome || !email || !senha) {
-    showMsg('cadMsg', '⚠️ Preencha todos os campos.', 'error');
-    return;
-  }
+        function desfazerAlteracoes(){
+            if(Object.keys(estadoOriginal).length === 0){
+                alert("Nenhuma alteração registrada para desfazer!");
+                return;
+            }
+            
+            document.getElementById("sobreTexto").innerText = estadoOriginal.sobre;
+            document.getElementById("projetosTexto").innerText = estadoOriginal.projetosTexto;
+            document.getElementById("video1").src = estadoOriginal.video1;
+            document.getElementById("video2").src = estadoOriginal.video2;
+            document.getElementById("parceiros").innerText = estadoOriginal.parceiros;
+            document.getElementById("projetos").innerText = estadoOriginal.projetos;
+            document.getElementById("clientes").innerText = estadoOriginal.clientes;
+            document.getElementById("reunioes").innerText = estadoOriginal.reunioes;
 
-  const btn = document.querySelector('#cadastroForm button');
-  const originalText = btn.innerText;
-  try {
-    btn.disabled = true;
-    btn.innerText = 'Cadastrando...';
+            estadoOriginal = {}; // limpa o backup para a próxima sessão
+            alert("Alterações desfeitas. Conteúdo restaurado ao estado inicial.");
+        }
 
-    const resposta = await fetch("/api/usuarios", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({ nome, email, senha })
-    });
+        // --- Função para Formatamento de URL do YouTube ---
+        function formatYouTubeUrl(url) {
+            const regex = /(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = url.match(regex);
+            
+            if (match && match[1]) {
+                return `https://www.youtube.com/embed/${match[1]}`;
+            }
+            return url; 
+        }
 
-    const data = await resposta.json().catch(() => null);
+        // --- Funções de Interface (Menu e Admin) ---
 
-    if (resposta.ok) {
-      showMsg('cadMsg', '✅ Cadastro realizado!', 'success');
-      setTimeout(() => { window.location.href = "{{route('index')}}"; }, 1800);
-      return;
-    }
+        function toggleMenu(){
+            const sidebar = document.getElementById("mySidebar");
+            const btn = document.getElementById("menuBtn");
+            sidebar.classList.toggle("open");
+            btn.classList.toggle("active");
+        }
+        document.getElementById("menuBtn").addEventListener("click", toggleMenu);
 
+        // Função para alternar o modo Admin com senha
+        document.getElementById("adminToggleBtn").addEventListener("click", function(){
+            const editBox = document.getElementById("editBox");
+            const btn = this;
 
-    if (resposta.status === 422 && data && data.errors) {
-      const first = Object.values(data.errors)[0][0];
-      showMsg('cadMsg', '⚠️ ' + first, 'error');
-      return;
-    }
+            // Se o modo admin está ativo, apenas desativa
+            if (editBox.style.display === "block") {
+                editBox.style.display = "none";
+                btn.innerText = "Modo Admin";
+                return;
+            }
 
+            // Pede a senha
+            const senha = prompt("Digite a senha de administrador para editar:");
 
-    const err = (data && (data.message || data.erro || data.mensagem)) || resposta.statusText;
-    showMsg('cadMsg', '❌ ' + err, 'error');
-
-  } catch (err) {
-    console.error(err);
-    showMsg('cadMsg', '❌ Erro ao conectar com o servidor.', 'error');
-  } finally {
-    btn.disabled = false;
-    btn.innerText = originalText;
-  }
-}
-
-async function fazerLogin() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const senha = document.getElementById("loginSenha").value;
-
-  if (!email || !senha) {
-    showMsg('loginMsg', '⚠️ Preencha todos os campos.', 'error');
-    return;
-  }
-
-  const btn = document.querySelector('#loginForm button');
-  const originalText = btn.innerText;
-  try {
-    btn.disabled = true;
-    btn.innerText = 'Entrando...';
-
-    const resposta = await fetch("/api/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({ email, senha })
-    });
-
-    const data = await resposta.json().catch(() => null);
-
-    if (resposta.ok) {
-      showMsg('loginMsg', '✅ Login realizado!', 'success');
-    
-      setTimeout(() => { window.location.href = "{{route('index')}}"; }, 1200);
-      return;
-    }
-
-    if (resposta.status === 422 && data && data.errors) {
-      const first = Object.values(data.errors)[0][0];
-      showMsg('loginMsg', '⚠️ ' + first, 'error');
-      return;
-    }
-
-    const err = (data && (data.message || data.erro || data.mensagem)) || resposta.statusText;
-    showMsg('loginMsg', '❌ ' + err, 'error');
-
-  } catch (err) {
-    console.error(err);
-    showMsg('loginMsg', '❌ Erro ao conectar com o servidor.', 'error');
-  } finally {
-    btn.disabled = false;
-    btn.innerText = originalText;
-  }
-}
-</script>
-
-  <div vw class="enabled">
-    <div vw-access-button class="active"></div>
-    <div vw-plugin-wrapper></div>
-  </div>
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-  <script> new window.VLibras.Widget('https://vlibras.gov.br/app'); </script>
+            if (senha === ADMIN_PASSWORD) {
+                editBox.style.display = "block";
+                btn.innerText = "Sair do Admin";
+            } else {
+                alert("Senha incorreta!");
+            }
+        });
+    </script>
 
 </body>
 </html>
